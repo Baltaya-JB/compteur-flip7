@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Compteur Flip 7</title>
-<meta name="claude:search" content="Compteur de points pour le jeu de cartes Flip 7 et sa version Vengeance. On entre les joueurs, on touche les cartes de chacun à chaque manche, et la page calcule les points, les totaux et le gagnant à 200. Style jeu de cartes rétro : rayons de soleil turquoise ou rouge sombre, bandeau en biais, cartes de toutes les couleurs, éventail de 7 cartes à remplir. Autres noms : feuille de score, marqueur, score keeper Flip 7 With a Vengeance.">
+<meta name="claude:search" content="Compteur de points pour le jeu de cartes Flip 7 et sa version Vengeance. On entre les joueurs, on touche les cartes de chacun à chaque manche, et la page calcule les points, les totaux et le gagnant à 100, 200 ou 300 points, avec un podium et la courbe des scores à la fin. Style jeu de cartes rétro : rayons de soleil turquoise ou rouge sombre, bandeau en biais, cartes de toutes les couleurs, éventail de 7 cartes à remplir. Autres noms : feuille de score, marqueur, score keeper Flip 7 With a Vengeance.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -32,7 +32,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; }
 /* L'heure et la batterie de l'iPhone sont en blanc : bande marine dessous */
 body::after { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--ink); }
 body::before, dialog, .boxes label { background: repeating-conic-gradient(from 4deg at 50% var(--sun, 96px), var(--table) 0 7.4deg, var(--ray) 7.6deg 14.9deg, var(--table) 15deg); }
-h1, h2, h3, legend, strong, #steps b, output, .go, .cards, .fan, .boxes { font-family: Lilita, "Arial Black", sans-serif; font-weight: 400; line-height: 1; }
+h1, h2, h3, legend, strong, #steps b, output, .go, .cards, .fan, .boxes, .goals { font-family: Lilita, "Arial Black", sans-serif; font-weight: 400; line-height: 1; }
 h1, output, .boxes b, .lead strong, #podium h2, .r1 strong { color: var(--gold); letter-spacing: .03em; text-shadow: var(--poster); }
 
 button, select, #names input { min-height: 48px; padding: 0 16px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--cream); color: var(--ink); font: 700 17px system-ui, sans-serif; }
@@ -40,7 +40,7 @@ button { box-shadow: 0 4px var(--ink); cursor: pointer; touch-action: manipulati
 button:active { box-shadow: 0 1px var(--ink); transform: translateY(3px); }
 button:disabled { opacity: .4; }
 .go { min-height: 58px; background: var(--gold); font: 400 23px/1 Lilita, "Arial Black", sans-serif; }
-:focus-visible, .boxes :has(:focus-visible) { outline: 3px solid var(--on); outline-offset: 3px; }
+:focus-visible, :is(.boxes, .goals) :has(:focus-visible) { outline: 3px solid var(--on); outline-offset: 3px; }
 
 /* Bandeau en biais, avec l'éventail de 7 cartes qui dépasse derrière */
 .stage { margin-inline: -16px; padding-bottom: 14px; overflow: hidden; text-align: center; }
@@ -69,10 +69,13 @@ legend { padding: 0 0 10px; font-size: 24px; }
 .boxes label:first-child { --table: #3ab7a9; --ray: #4fc5b7; color: var(--ink); }
 .boxes label:last-child { --table: #8c1535; --ray: #a01d41; color: var(--cream); }
 .boxes b { font-size: 88px; }
-.boxes small { font: 600 15px system-ui, sans-serif; }
-.boxes input { position: absolute; opacity: 0; }
+.boxes small, .goals small { font: 600 15px system-ui, sans-serif; }
+.boxes input, .goals input { position: absolute; opacity: 0; }
 .boxes :has(:checked) { outline: 5px solid var(--gold); transform: rotate(-2deg); }
 .boxes :has(:checked)::after { content: "✓"; position: absolute; top: -14px; right: -12px; width: 34px; border: 2.5px solid var(--ink); border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 20px/29px system-ui, sans-serif; text-align: center; }
+.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.goals label { position: relative; display: grid; justify-items: center; padding: 8px 0 7px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--cream); box-shadow: 0 4px var(--ink); color: var(--ink); font-size: 26px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.goals :has(:checked) { background: var(--gold); box-shadow: 0 1px var(--ink); transform: translateY(3px); }
 #names { display: grid; gap: 10px; }
 #names div { display: flex; gap: 8px; }
 #names input { flex: 1; font-size: 18px; }
@@ -92,12 +95,12 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 footer button { flex: 1 1 auto; padding: 0 11px; white-space: nowrap; }
 footer .go { flex-grow: 9; }
 
-/* Tableau des scores : le bord droit de la ligne = 200 points */
+/* Tableau des scores : le bord droit de la ligne = l’arrivée */
 #board .stage, #podium .stage { padding-top: 14px; }
 #board .band { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--on); text-align: left; }
 #title { padding-bottom: 6px; font-size: clamp(28px, 13vw - 12px, 38px); }
 #menu { flex: none; max-width: 45%; min-height: 44px; padding: 0 10px; font-size: 14px; }
-#lanes { flex: 1; display: grid; align-content: start; gap: 8px; padding: 0; list-style: none; }
+#lanes { flex: 1; isolation: isolate; display: grid; align-content: start; gap: 8px; padding: 0; list-style: none; }
 #lanes li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 12px; padding: 4px 10px 6px; border: 2.5px solid var(--ink); border-radius: 12px; background: linear-gradient(90deg, var(--c) var(--p), var(--cream) 0); color: var(--ink); }
 #lanes h2 { grid-area: 1 / 1; overflow: hidden; font-size: 20px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 #lanes strong { grid-area: 1 / 2 / 3; font-size: 36px; }
@@ -139,9 +142,11 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 #bust { background: #ff7d78; }
 
 /* Podium : 2e à gauche, 1er au milieu, 3e à droite ; les marches montent de la 3e à la 1re */
+#podium { gap: 0; padding-bottom: 0; }
 #podium .stage { flex: none; }
 #podium h2 { font-size: 42px; }
-#steps { --top: max(100px, 52dvh - 120px); flex: 1 0 auto; display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding: 0; overflow: hidden; border-bottom: 3px solid var(--ink); list-style: none; }
+#podium h2:focus { outline: 0; }
+#steps { --top: max(88px, 100dvh - 566px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); flex: 1 0 auto; display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding: 0; overflow: hidden; list-style: none; }
 #steps li { flex: 0 1 32%; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: rise .5s ease-out var(--d) backwards; }
 #steps b { order: 1; display: grid; place-content: center; width: 100%; height: var(--h); border: 2.5px solid var(--ink); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--c); color: var(--cream); font-size: calc(var(--h) * .42); text-shadow: var(--outline); }
 #steps h3 { padding: 3px 6px 4px; font-size: clamp(16px, 5vw, 20px); hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; text-align: center; }
@@ -150,6 +155,29 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 .r1 { --h: var(--top); --d: 1.2s; --c: var(--gold); order: 2; }
 .r2 { --h: calc(var(--top) * .68); --d: .6s; --c: #cfd8ea; order: 1; }
 .r3 { --h: calc(var(--top) * .42); --d: 0s; --c: #e59a5c; order: 3; }
+
+/* Scène du podium : la courbe, une ligne par joueur, et les boutons */
+#film, #podium footer { --on: var(--cream); margin-inline: -16px; padding: 14px 16px 0; background: var(--ink); color: var(--cream); }
+#podium footer { position: sticky; bottom: 0; padding-block: 6px max(16px, env(safe-area-inset-bottom)); }
+#film { flex: none; display: grid; grid-template-columns: 1fr 16px 120px; }
+#film figcaption { grid-column: 1 / -1; padding-bottom: 24px; }
+#film h3 { font-size: 21px; }
+#plot { position: relative; touch-action: pan-y; }
+#film svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#film path { vector-effect: non-scaling-stroke; }
+#film .rule { stroke: rgb(255 244 217 / .3); stroke-width: 1; }
+#film .goal { stroke: rgb(255 244 217 / .75); stroke-width: 1.5; stroke-dasharray: 6 4; stroke-linecap: butt; }
+#plot i { position: absolute; left: 0; transform: translateY(-100%); color: rgb(255 244 217 / .8); font: 600 13px/18px system-ui, sans-serif; }
+#ends { position: relative; padding: 0; list-style: none; }
+#ends li { position: absolute; left: 6px; right: 0; display: flex; justify-content: space-between; gap: 6px; font: 600 14px/20px system-ui, sans-serif; transform: translateY(-50%); }
+#ends li:first-child { color: var(--gold); }
+#ends span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ends b { font-variant-numeric: tabular-nums; }
+/* 14 px de chaque côté : le milieu du curseur tombe pile sur la courbe */
+#when { width: calc(100% + 28px); height: 44px; margin: 0 -14px; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+#when::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, transparent 14px, rgb(255 244 217 / .3) 0 calc(100% - 14px), transparent 0); }
+#when::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; border: 3px solid var(--cream); border-radius: 8px; background: var(--gold); -webkit-appearance: none; }
+#moment { grid-column: 3; align-self: center; padding-left: 6px; font-size: 15px; }
 
 /* Flip 7 : toute la table passe à l'or */
 .flip7 { --table: #ffc727; --ray: #ffdb5c; --on: var(--ink); --band: var(--cream); }
@@ -182,6 +210,14 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
     <legend>Qui joue ?</legend>
     <div id="names"></div>
     <button type="button" id="add">Ajouter un joueur</button>
+  </fieldset>
+  <fieldset>
+    <legend>Quelle durée ?</legend>
+    <div class="goals">
+      <label><input type="radio" name="goal" value="100">100<small>points</small></label>
+      <label><input type="radio" name="goal" value="200" checked>200<small>points</small></label>
+      <label><input type="radio" name="goal" value="300">300<small>points</small></label>
+    </div>
   </fieldset>
   <label id="rule"><input type="checkbox" id="neg">Autoriser les scores négatifs</label>
   <div id="ongoing" hidden>
@@ -216,8 +252,13 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 </dialog>
 
 <dialog id="podium" aria-labelledby="podium-title">
-  <div class="stage"><div class="band"><h2 id="podium-title">Podium</h2></div></div>
+  <div class="stage"><div class="band"><h2 id="podium-title" tabindex="-1">Podium</h2></div></div>
   <ol id="steps"></ol>
+  <figure id="film">
+    <figcaption><h3>Le film de la partie</h3></figcaption>
+    <div id="plot"></div><div id="links" aria-hidden="true"></div><ol id="ends"></ol>
+    <input type="range" id="when" min="0" aria-label="Manche"><p id="moment"></p>
+  </figure>
   <footer><button id="scores">Voir les scores</button><button id="replay" class="go">Nouvelle partie</button></footer>
 </dialog>
 
@@ -226,7 +267,6 @@ const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 
 /* ---------- Règles ---------- */
-const GOAL = 200;
 const NUMS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
 // L'ordre des mods est l'ordre du calcul : ×2 et ÷2 ne touchent que les cartes numéro.
 const GAMES = {
@@ -273,8 +313,8 @@ for (const [expected, game, hand, neg] of [
 
 /* ---------- Partie ---------- */
 // rounds[manche][joueur] = cartes de la main ([] = sauté) ou null si pas encore comptée
-let S = { game: 'normal', players: [], rounds: [] };
-try { S = JSON.parse(localStorage.getItem('flip7')) ?? S; } catch {}
+let S = { game: 'normal', goal: 200, players: [], rounds: [] };
+try { S = { ...S, ...JSON.parse(localStorage.getItem('flip7')) }; } catch {}
 
 function save() {
   try { localStorage.setItem('flip7', JSON.stringify(S)); } catch { $('unsaved').hidden = false; }
@@ -284,16 +324,21 @@ function save() {
 const net = (round, p) => (round[p] ? score(round[p], S.game, S.neg).points : 0)
   - 15 * round.filter(hand => target(hand) === `cible ${p}`).length;
 
-const totals = () => S.players.map((_, p) =>
-  S.rounds.reduce((sum, round) => S.neg ? sum + net(round, p) : Math.max(0, sum + net(round, p)), 0));
+// Total de chaque joueur après chaque manche.
+const runs = () => S.players.map((_, p) => {
+  let sum = 0;
+  return S.rounds.map(round => (sum = S.neg ? sum + net(round, p) : Math.max(0, sum + net(round, p))));
+});
+const totals = () => runs().map(run => run.at(-1) ?? 0);
+const ranking = t => [...t.keys()].sort((a, b) => t[b] - t[a]);
 
-// Ouvre la manche suivante, sauf si quelqu'un est seul en tête à 200 ou plus (égalité = une manche de plus).
+// Ouvre la manche suivante, sauf si quelqu'un est seul en tête à l'arrivée (égalité = une manche de plus).
 function settle() {
   const { rounds, players } = S;
   if (rounds.length && !rounds.at(-1).some(Boolean)) rounds.pop();
   if (rounds.length && !rounds.at(-1).every(Boolean)) return;
   const t = totals(), best = Math.max(...t);
-  if (best < GOAL || t.filter(x => x === best).length > 1) rounds.push(players.map(() => null));
+  if (best < S.goal || t.filter(x => x === best).length > 1) rounds.push(players.map(() => null));
 }
 
 /* ---------- Préparation ---------- */
@@ -309,6 +354,7 @@ function addName(name = '', old = '') {
 
 function showSetup() {
   form.game.value = S.game;
+  form.goal.value = S.goal;
   $('neg').checked = S.neg;
   names.innerHTML = '';
   S.players.forEach((name, p) => addName(name, p));
@@ -337,7 +383,7 @@ form.onsubmit = e => {
   e.preventDefault();
   const players = [...names.querySelectorAll('input')].map(input => input.value.trim()).filter(Boolean);
   if (!players.length) return names.querySelector('input').focus();
-  S = { game: form.game.value, players, rounds: [], neg: $('neg').checked };
+  S = { game: form.game.value, goal: +form.goal.value, players, rounds: [], neg: $('neg').checked };
   settle();
   save();
   showBoard();
@@ -353,6 +399,7 @@ $('resume').onclick = () => {
   S.rounds = S.rounds.map(round => list.map(({ old }) =>
     old !== '' ? round[old]?.map(move) ?? null : round.every(Boolean) ? [] : null));
   S.neg = $('neg').checked;
+  S.goal = +form.goal.value;
   S.players = list.map(player => player.name);
   settle();
   save();
@@ -361,23 +408,24 @@ $('resume').onclick = () => {
 
 /* ---------- Tableau des scores ---------- */
 const minus = n => `${n}`.replace('-', '−');
-const TINTS = ['#ff9484', '#5cc8bb', '#c3dc4e', '#9db8f2', '#ffb257', '#f79ac2', '#dcc59c', '#c9a8ee'];
+// Mesurées : deux voisines restent distinctes pour un daltonien, le texte marine se lit dessus.
+const TINTS = ['#ff9484', '#5cc8bb', '#c3dc4e', '#8fb2fb', '#ffb257', '#f79ac2', '#8ed36a', '#c9a8ee'];
 const tint = p => TINTS[p % TINTS.length];
 const isOver = () => S.rounds.at(-1).every(Boolean);
 
 function showBoard() {
-  const { game, players, rounds } = S;
+  const { game, goal, players, rounds } = S;
   const t = totals(), best = Math.max(...t), over = isOver(), n = rounds.length;
-  const tie = best >= GOAL && !rounds.at(-1).some(Boolean);
+  const tie = best >= goal && !rounds.at(-1).some(Boolean);
   document.documentElement.dataset.game = game;
   $('title').textContent = over ? `${players[t.indexOf(best)]} gagne !` : `Manche ${n}`;
   $('sub').textContent = over ? `${best} points en ${n} manches`
-    : tie ? `Égalité à ${best} : une manche de plus` : `Premier à ${GOAL} points`;
+    : tie ? `Égalité à ${best} : une manche de plus` : `Premier à ${goal} points`;
   $('next').textContent = over ? 'Voir le podium' : `Compter la manche ${n}`;
   $('menu').hidden = over;
   $('again').hidden = !over;
-  $('lanes').innerHTML = [...players.keys()].sort((a, b) => t[b] - t[a]).map(p => `
-    <li class="${best && t[p] === best ? (over ? 'won' : 'lead') : ''}" style="--c:${tint(p)};--p:${t[p] / GOAL * 100}%">
+  $('lanes').innerHTML = ranking(t).map(p => `
+    <li id="lane${p}" class="${best && t[p] === best ? (over ? 'won' : 'lead') : ''}" style="--c:${tint(p)};--p:${t[p] / goal * 100}%">
       <h2>${esc(players[p])}</h2><strong>${minus(t[p])}</strong>
       <div>${rounds.map((round, r) => {
         const points = round[p] && minus(net(round, p));
@@ -398,9 +446,43 @@ $('lanes').onclick = e => {
   if (b) openEntry(+b.dataset.r, +b.dataset.p);
 };
 
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Fin de manche : les scores montent depuis from, et une ligne passe devant dès qu'elle en double une autre.
+function race(from, won) {
+  if (calm.matches) return;
+  const to = totals(), rows = to.map((_, p) => $(`lane${p}`)), start = performance.now() + 300;
+  const home = rows.map(row => row.offsetTop), high = rows.map(row => row.offsetHeight + 8);
+  let order = [];
+  if (won) {
+    $('title').textContent = 'Et le gagnant est…';
+    $('sub').textContent = `Fin de la manche ${S.rounds.length}`;
+  }
+  (function step() {
+    const time = performance.now() - start, k = Math.min(1, Math.max(0, time / 1200)), ease = k * k * (3 - 2 * k);
+    const t = to.map((end, p) => from[p] + (end - from[p]) * ease), old = order;
+    order = ranking(t);
+    let y = Math.min(...home);
+    order.forEach((p, i) => {
+      const row = rows[p], place = old.indexOf(p);
+      row.style.setProperty('--p', `${t[p] / S.goal * 100}%`);
+      row.querySelector('strong').textContent = minus(Math.round(t[p]));
+      row.className = !i && t[p] > 0 ? 'lead' : '';
+      row.style.transform = `translateY(${y - home[p]}px)`;
+      row.style.zIndex = order.length - i;
+      if (place > i) row.animate([{}, { scale: 1.05, rotate: '-1.5deg' }, {}], 400);
+      y += high[p];
+    });
+    // Première image : l'ordre d'avant se pose d'un coup (offsetTop l'impose), les suivants glissent.
+    if (!old.length) { rows[0].offsetTop; rows.forEach(row => { row.style.transition = 'transform .4s'; }); }
+    if (time < 1650) requestAnimationFrame(step);
+    else if (!$('board').hidden) { showBoard(); if (won) party(); }
+  })();
+}
+
 // Volée de petites cartes : Flip 7 et victoire.
 function party() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (calm.matches) return;
   for (let i = 0; i < 32; i++) {
     const bit = document.createElement('i'), angle = i / 32 * 2 * Math.PI, far = 90 + Math.random() * 130;
     const x = Math.cos(angle) * far, y = Math.sin(angle) * far, turn = Math.random() * 720 - 360;
@@ -427,7 +509,51 @@ function showPodium() {
       `<h3 style="--c:${tint(p)}">${esc(S.players[p])}</h3>`).join('')}<strong>${minus(t[team[0]])}</strong></li>` : '';
   }).join('');
   $('podium').showModal();
+  $('podium-title').focus(); // sinon la page descend jusqu'au curseur de la courbe
   $('steps').firstElementChild.onanimationend = party;
+  drawFilm();
+}
+
+// En largeur, 0 à 100 s'étire tout seul à l'écran ; en hauteur, de vrais pixels : rien à mesurer pour placer les noms.
+function drawFilm() {
+  const all = runs().map(run => [0, ...run]), n = S.rounds.length, order = ranking(totals()), slider = $('when');
+  const top = Math.max(S.goal, ...all.flat()), low = Math.min(0, ...all.flat());
+  const line = 20, height = Math.max(130, line * (order.length - 1));
+  const X = i => i / n * 100, Y = points => (top - points) / (top - low) * height;
+  // Chaque nom au bout de sa ligne, écarté de ses voisins s'il le faut.
+  const spots = order.map(p => Y(all[p][n]));
+  spots.forEach((y, i) => { if (i) spots[i] = Math.max(y, spots[i - 1] + line); });
+  for (let i = spots.length - 1, limit = height; i >= 0; i--, limit -= line) spots[i] = Math.min(spots[i], limit);
+
+  $('plot').style.height = `${height}px`;
+  $('plot').innerHTML = `<svg viewBox="0 0 100 ${height}" preserveAspectRatio="none" role="img" aria-label="Courbe des points de chaque joueur, manche par manche">
+    <path class="rule" d="M0,${Y(0)}H100M0,${Y(S.goal / 2)}H100"/><path class="goal" d="M0,${Y(S.goal)}H100"/>
+    ${[...order].reverse().map(p =>
+      `<path style="stroke:${tint(p)}" d="M${all[p].map((points, i) => `${X(i)},${Y(points)}`).join('L')}"/>`).join('')}<g id="now"></g></svg>
+    <i style="top:${Y(S.goal)}px">${S.goal} points</i><i style="top:${Y(S.goal / 2)}px">${S.goal / 2}</i>`;
+  $('links').innerHTML = `<svg viewBox="0 0 16 ${height}">${order.map((p, i) =>
+    `<path style="stroke:${tint(p)}" d="M0,${Y(all[p][n])}L16,${spots[i]}"/>`).join('')}</svg>`;
+  $('ends').innerHTML = order.map((p, i) => `<li style="top:${spots[i]}px"><span>${esc(S.players[p])}</span><b></b></li>`).join('');
+
+  // Le curseur remonte la partie : les points de chacun à la fin de la manche choisie.
+  const show = () => {
+    const i = +slider.value;
+    $('moment').textContent = i ? `Manche ${i}` : 'Départ';
+    $('now').innerHTML = `<path class="rule" d="M${X(i)},0V${height}"/>` + [...order].reverse().map(p => {
+      const dot = `d="M${X(i)},${Y(all[p][i])}h.01"`;
+      return `<path style="stroke:var(--ink);stroke-width:14" ${dot}/><path style="stroke:${tint(p)};stroke-width:10" ${dot}/>`;
+    }).join('');
+    order.forEach((p, k) => { $('ends').children[k].lastElementChild.textContent = minus(all[p][i]); });
+  };
+  slider.max = n;
+  slider.value = n;
+  slider.oninput = show;
+  $('plot').onpointerdown = $('plot').onpointermove = e => {
+    const { left, width } = $('plot').getBoundingClientRect();
+    slider.value = Math.round((e.clientX - left) / width * n);
+    show();
+  };
+  show();
 }
 
 $('scores').onclick = () => $('podium').close();
@@ -471,13 +597,15 @@ function drawHand() {
 // Première saisie : enchaîne sur le joueur suivant. Correction : revient au tableau.
 function record(cards) {
   const [r, p] = at, round = S.rounds[r], first = !round[p], wasOver = isOver();
+  const from = first ? runs().map(run => run[r - 1] ?? 0) : totals();
   round[p] = cards;
   const next = first ? round.indexOf(null) : -1;
   settle();
   save();
   showBoard();
-  if (next < 0) $('entry').close(); else openEntry(r, next);
-  if (!wasOver && isOver()) party();
+  if (next >= 0) return openEntry(r, next);
+  $('entry').close();
+  race(from, !wasOver && isOver());
 }
 
 $('entry').onclick = e => {
@@ -505,13 +633,14 @@ if (S.rounds.length) showBoard(); else showSetup();
 // Dans Claude, une mise à jour recharge la page ouverte : on remet la saisie pas encore enregistrée.
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => form.hidden ? ($('entry').open ? { spot: at, cards: hand } : {})
-  : { list: [...names.children].map(row => [row.firstElementChild.value, row.dataset.old]), game: form.game.value, neg: $('neg').checked });
+  : { list: [...names.children].map(row => [row.firstElementChild.value, row.dataset.old]), game: form.game.value, goal: form.goal.value, neg: $('neg').checked });
 hot?.ready?.(saved => {
   if (saved?.list) {
     showSetup();
     names.innerHTML = '';
     saved.list.forEach(([name, old]) => addName(name, old));
     form.game.value = saved.game;
+    form.goal.value = saved.goal;
     $('neg').checked = saved.neg;
     form.onchange();
   } else if (saved?.cards) {
