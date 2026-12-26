@@ -19,6 +19,7 @@
   --ink: #261f5e; --cream: #fff4d9; --gold: #ffd23e; --coral: #f0596b;
   --table: #3ab7a9; --ray: #4fc5b7; --on: var(--ink); --band: var(--cream);
   --side: max(16px, env(safe-area-inset-left), env(safe-area-inset-right), (100vw - 1400px) / 2); --tilt: -3deg;
+  --x: 0; --y: 0; /* inclinaison du téléphone ou place de la souris, de -1 à 1 */
   /* Lettrage : liseré corail, contour marine, relief en bas à droite */
   --poster: .03em 0 var(--coral), .026em .015em var(--coral), .015em .026em var(--coral), 0 .03em var(--coral), -.015em .026em var(--coral), -.026em .015em var(--coral), -.03em 0 var(--coral), -.026em -.015em var(--coral), -.015em -.026em var(--coral), 0 -.03em var(--coral), .015em -.026em var(--coral), .026em -.015em var(--coral), .075em 0 var(--ink), .065em .037em var(--ink), .038em .065em var(--ink), 0 .075em var(--ink), -.037em .065em var(--ink), -.065em .037em var(--ink), -.075em 0 var(--ink), -.065em -.037em var(--ink), -.038em -.065em var(--ink), 0 -.075em var(--ink), .038em -.065em var(--ink), .065em -.038em var(--ink), .05em .05em var(--ink), .07em .07em var(--ink), .09em .09em var(--ink), .11em .11em var(--ink), .13em .13em var(--ink);
   --outline: .065em 0 var(--ink), .046em .046em var(--ink), 0 .065em var(--ink), -.046em .046em var(--ink), -.065em 0 var(--ink), -.046em -.046em var(--ink), 0 -.065em var(--ink), .046em -.046em var(--ink), .08em .08em var(--ink), .11em .11em var(--ink);
@@ -45,8 +46,8 @@ button:disabled { opacity: .4; }
 
 /* Bandeau en biais, avec l'éventail de 7 cartes qui dépasse derrière */
 .stage { margin-inline: calc(-1 * var(--side)); padding-bottom: 14px; overflow: hidden; text-align: center; }
-.band { margin-inline: -8px; padding: 14px calc(var(--side) + 8px); border-block: 3px solid var(--ink); background: linear-gradient(var(--band) 4px, var(--table) 0 6.5px, var(--band) 0 calc(100% - 6.5px), var(--table) 0 calc(100% - 4px), var(--band) 0); transform: rotate(var(--tilt)); }
-.fan { position: relative; height: 88px; margin-bottom: -10px; overflow: hidden; pointer-events: none; }
+.band { margin-inline: -8px; padding: 14px calc(var(--side) + 8px); border-block: 3px solid var(--ink); background: linear-gradient(var(--band) 4px, var(--table) 0 6.5px, var(--band) 0 calc(100% - 6.5px), var(--table) 0 calc(100% - 4px), var(--band) 0); transform: perspective(700px) rotateX(calc(var(--y) * -14deg)) rotate(calc(var(--tilt) + var(--x) * 1.2deg)); }
+.fan { position: relative; height: 88px; margin-bottom: -10px; overflow: hidden; pointer-events: none; transform: perspective(500px) rotateX(calc(var(--y) * -14deg)) rotateY(calc(var(--x) * 14deg)); }
 .fan i { position: absolute; top: 4px; left: calc(50% - 24px); display: grid; place-content: center; width: 48px; height: 60px; border: 2px solid var(--ink); border-radius: 7px; transform: rotate(calc(var(--i) * 9deg)); transform-origin: 50% 240px; font-size: 27px; font-style: normal; }
 .fan i:empty { border-color: rgb(0 0 0 / .25); background: var(--ray); }
 
@@ -54,6 +55,10 @@ button:disabled { opacity: .4; }
    ?2 : à augmenter ici et dans sw.js quand une planche change, sinon l’ancienne reste en cache et les cartes montrent un mauvais numéro. */
 [data-card] { --c: #f7a531; position: relative; background: var(--c); color: var(--cream); text-shadow: var(--outline); }
 [data-card]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url(numeros.webp?2) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; }
+/* Reflets irisés : *-foil.webp ne laisse passer que les chiffres et les bordures */
+[data-card]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 8%, #ff5fa2, #ffd84d, #4dffb8, #4db8ff, #b56bff, transparent 38% 52%, #ff5fa2, #ffd84d, #fff, #4db8ff, #b56bff, transparent 82%) calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%) / 260% 260%; mix-blend-mode: hard-light; opacity: .6; -webkit-mask: url(numeros-foil.webp) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; mask: url(numeros-foil.webp) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; }
+#mods ::after { -webkit-mask: url(bonus-foil.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; mask: url(bonus-foil.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; }
+[data-game=vengeance] #mods ::after { -webkit-mask-image: url(malus-foil.webp); mask-image: url(malus-foil.webp); }
 #mods ::before { background: url(bonus.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; }
 [data-game=vengeance] #mods ::before { background-image: url(malus.webp?2); }
 [data-card="1"] { --n: 1; } [data-card="2"] { --n: 2; } [data-card="3"] { --n: 3; } [data-card="4"] { --n: 4; } [data-card="5"] { --n: 5; }
@@ -67,7 +72,8 @@ button:disabled { opacity: .4; }
 #setup, #board { display: flex; flex-direction: column; min-height: 100dvh; padding: env(safe-area-inset-top) var(--side) 0; }
 #setup { gap: 22px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
 #setup h1 { font-size: min(42px, 11vw); }
-fieldset { padding: 0; border: 0; }
+fieldset { position: relative; padding: 0; border: 0; }
+fieldset .help { position: absolute; z-index: 1; top: -46px; right: 30px; }
 legend { padding: 0 0 10px; font-size: 24px; }
 .boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding-right: 6px; }
 .boxes label { --sun: 60px; position: relative; display: grid; justify-items: center; gap: 4px; padding: 12px 8px 14px; border: 3px solid var(--ink); border-radius: 6px; box-shadow: 1px 1px var(--ink), 2px 2px var(--ink), 3px 3px var(--ink), 4px 4px var(--ink), 5px 5px var(--ink), 6px 6px var(--ink); font-size: 24px; transition: transform .2s; cursor: pointer; user-select: none; -webkit-user-select: none; }
@@ -105,6 +111,13 @@ footer .go { flex-grow: 9; }
 #board .band { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--on); text-align: left; }
 #title { padding-bottom: 6px; font-size: clamp(28px, 13vw - 12px, 38px); }
 #menu { flex: none; max-width: 45%; min-height: 44px; padding: 0 10px; font-size: 14px; }
+#tools { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; }
+#clock { margin-right: auto; font-size: 15px; font-variant-numeric: tabular-nums; }
+#tools button, .help { min-height: 40px; padding: 0 12px; font-size: 14px; }
+#tools [aria-pressed=true] { background: var(--gold); }
+#lock svg { display: block; width: 20px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+#lock [d] { transform: rotate(28deg); transform-origin: 15px 10px; }
+#lock[aria-pressed=true] [d] { transform: none; }
 #lanes { flex: 1; isolation: isolate; display: grid; align-content: start; gap: 8px; padding: 0; list-style: none; }
 #lanes li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 12px; padding: 4px 10px 6px; border: 2.5px solid var(--ink); border-radius: 12px; background: linear-gradient(90deg, var(--c) var(--p), var(--cream) 0); color: var(--ink); }
 #lanes h2 { grid-area: 1 / 1; overflow: hidden; font-size: 20px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
@@ -136,16 +149,17 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 #bonus { max-width: 100%; min-height: 44px; margin-top: 6px; }
 .band:has(#bonus:not([hidden])) { display: flex; }
 @media (max-height: 740px) { #result .band { display: flex; } }
-.cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 8px; }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 8px; transform: perspective(1600px) rotateX(calc(var(--y) * -8deg)) rotateY(calc(var(--x) * 6deg)); }
 /* 5 cartes par rangée, aussi grandes que l’écran le permet ; 500px = tout le reste de la saisie, 4.6 = hauteur des 4 rangées en largeurs de carte */
 #entry { --w: min((100vw - 2 * var(--side) - 32px) / 5, max(44px, 10dvh, (100dvh - 500px) / 4.6), 170px); }
 #nums { max-width: calc(5 * var(--w) + 33px); margin-inline: auto; }
-.cards button { display: grid; place-content: center; width: var(--w); aspect-ratio: 240 / 302; min-height: 0; padding: 0; border-width: 2px; border-radius: 12% / 9.5%; box-shadow: 0 3px var(--ink); font: 40px/1 Lilita, "Arial Black", sans-serif; }
+.cards button { isolation: isolate; display: grid; place-content: center; width: var(--w); aspect-ratio: 240 / 302; min-height: 0; padding: 0; border-width: 2px; border-radius: 12% / 9.5%; box-shadow: 0 3px var(--ink); font: 40px/1 Lilita, "Arial Black", sans-serif; }
 #mods button { width: calc((5 * var(--w) - 8px) / 6); aspect-ratio: 1; border-radius: 12%; font-size: 23px; }
 .cards small { font-size: 16px; }
 .cards [aria-pressed=true] { box-shadow: 0 0 0 4px var(--gold), 0 0 0 6px var(--ink); transform: translateY(-3px) rotate(-3deg); animation: flip .28s ease-out; }
 .cards [aria-pressed=true]:nth-child(even) { transform: translateY(-3px) rotate(3deg); }
-.cards [aria-pressed=true]::after { content: "✓"; position: absolute; top: -11px; right: -5px; width: 24px; border: 2px solid var(--ink); border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 15px/20px system-ui, sans-serif; text-align: center; text-shadow: none; }
+.cards b { display: none; position: absolute; z-index: 1; top: -11px; right: -5px; width: 24px; border: 2px solid var(--ink); border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 15px/20px system-ui, sans-serif; text-align: center; text-shadow: none; }
+.cards [aria-pressed=true] b { display: block; }
 #bust { background: #ff7d78; }
 
 /* Podium : 2e à gauche, 1er au milieu, 3e à droite ; les marches montent de la 3e à la 1re */
@@ -169,6 +183,8 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 #film { flex: none; display: grid; grid-template-columns: 1fr 16px 120px; }
 #film figcaption { grid-column: 1 / -1; padding-bottom: 24px; }
 #film h3 { font-size: 21px; }
+#film figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+#lasted { font-size: 15px; }
 #plot { position: relative; touch-action: pan-y; }
 #film svg { display: block; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 #film path { vector-effect: non-scaling-stroke; }
@@ -186,11 +202,30 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 #when::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; border: 3px solid var(--cream); border-radius: 8px; background: var(--gold); -webkit-appearance: none; }
 #moment { grid-column: 3; align-self: center; padding-left: 6px; font-size: 15px; }
 
+/* Aide-mémoire */
+#rules h2 { font-size: 34px; }
+#rules > div { display: grid; gap: 8px 40px; padding: 16px 18px 20px; border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); color: var(--ink); }
+#rules h3 { padding: 8px 0 6px; font-size: 22px; }
+#rules ul { display: grid; gap: 7px; padding: 0 0 0 18px; }
+:root[data-game=vengeance] .classic, :root:not([data-game=vengeance]) .vengeance { display: none; }
+
+/* Battage de cartes entre deux écrans : un rideau doré passe, l’éventail s’ouvre au milieu */
+#sweep { position: fixed; inset: 0; z-index: 10; overflow: hidden; }
+#sweep div { --h: min(52vw, 46vh); position: absolute; inset: -10px -25vh; border: solid var(--ink); border-width: 0 8px; background: repeating-conic-gradient(from 4deg at 50% 62%, #ffc727 0 7.4deg, #ffdb5c 7.6deg 14.9deg, #ffc727 15deg); }
+#sweep i { position: absolute; top: calc(50% - var(--h) / 2); left: calc(50% - var(--h) * .3975); width: calc(var(--h) * .795); height: var(--h); border: 3px solid var(--ink); border-radius: 12% / 9.5%; transform-origin: 50% 110%; }
+
+/* Veille après 30 s : les rayons tournent autour du soleil et une vague passe sur les joueurs. Fond dessiné petit et agrandi 4 fois, pour ne pas charger la mémoire du téléphone. */
+.idle body::before { --sun: 50%; inset: 96px auto auto 50%; width: 55vmax; height: 55vmax; margin: -27.5vmax; will-change: transform; animation: turn 5s linear infinite; }
+.idle #lanes li { animation: wave 4s calc(var(--i) * .16s) ease-in-out infinite; }
+
 /* Flip 7 : toute la table passe à l'or */
 .flip7 { --table: #ffc727; --ray: #ffdb5c; --on: var(--ink); --band: var(--cream); }
 .flip7 output { animation: pop .5s; }
 .bit { position: fixed; top: 34%; left: 50%; z-index: 9; width: 14px; height: 20px; border: 2px solid var(--ink); border-radius: 3px; pointer-events: none; }
 
+/* Le motif se répète tous les 15 degrés : la boucle ne se voit pas */
+@keyframes turn { from { transform: scale(4); } to { transform: scale(4) rotate(15deg); } }
+@keyframes wave { 12% { transform: translateY(-5px) rotate(-.6deg); } 24% { transform: none; } }
 @keyframes flip { from { transform: perspective(500px) rotateY(100deg); } }
 @keyframes pop { 40% { transform: scale(1.25) rotate(-5deg); } }
 @keyframes rise { from { transform: translateY(100%); } }
@@ -222,12 +257,15 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
   #lanes li { padding: 8px 20px; border-radius: 16px; }
   #lanes h2 { font-size: 28px; }
   #lanes strong { font-size: 50px; }
+  #clock { font-size: 18px; }
+  #tools button, .help { min-height: 44px; font-size: 17px; }
   #lanes button { min-width: 46px; min-height: 42px; font-size: 19px; }
   #lanes .flip { font-size: 24px; }
   #steps { --top: clamp(88px, 100dvh - 590px, 340px); }
 }
 /* Tableau : nom, manches et total sur une seule ligne */
 @media (min-width: 800px) {
+  #rules > div { grid-template-columns: 1fr 1fr; }
   #lanes li { grid-template-columns: 18% 1fr auto; }
   #lanes div { grid-area: 1 / 2; }
   #lanes strong { grid-area: 1 / 3; }
@@ -264,6 +302,7 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
   </div>
   <fieldset>
     <legend>Quelle boîte ?</legend>
+    <button type="button" class="help">Règles</button>
     <div class="boxes">
       <label><input type="radio" name="game" value="normal" id="normal" checked><b>7</b>Flip 7<small>Bonus et ×2</small></label>
       <label><input type="radio" name="game" value="vengeance" id="vengeance"><b>7</b>Vengeance<small>Malus et ÷2</small></label>
@@ -297,6 +336,12 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
   <header class="stage">
     <div class="band"><div><h1 id="title"></h1><p id="sub"></p></div><button id="menu">Joueurs et partie</button></div>
   </header>
+  <div id="tools">
+    <p id="clock" role="timer"></p>
+    <button id="tilt" aria-pressed="false" aria-label="Cartes en relief quand le téléphone bouge" hidden>3D</button>
+    <button id="lock" aria-pressed="false" aria-label="Garder l’écran allumé" title="Garder l’écran allumé"><svg viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="10" width="16" height="10" rx="2"/><path d="M5 10V7a5 5 0 0 1 10 0v3"/></svg></button>
+    <button class="help">Règles</button>
+  </div>
   <ol id="lanes"></ol>
   <footer>
     <button id="again" hidden>Nouvelle partie</button>
@@ -320,11 +365,67 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
   <div class="stage"><div class="band"><h2 id="podium-title" tabindex="-1">Podium</h2></div></div>
   <ol id="steps"></ol>
   <figure id="film">
-    <figcaption><h3>Le film de la partie</h3></figcaption>
+    <figcaption><h3>Le film de la partie</h3><p id="lasted"></p></figcaption>
     <div id="plot"></div><div id="links" aria-hidden="true"></div><ol id="ends"></ol>
     <input type="range" id="when" min="0" aria-label="Manche"><p id="moment"></p>
   </figure>
   <footer><button id="scores">Voir les scores</button><button id="replay" class="go">Nouvelle partie</button></footer>
+</dialog>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <header><h2 id="rules-title">Aide-mémoire</h2><button id="close">Retour</button></header>
+  <div>
+    <section>
+      <h3>À ton tour</h3>
+      <ul>
+        <li>Prends une carte de plus, ou arrête-toi et garde tes points.</li>
+        <li>Un numéro que tu as déjà : tu sautes, 0 point pour la manche.</li>
+        <li><b>7 numéros différents</b> : Flip 7 ! La manche s’arrête pour tout le monde et tu gagnes 15 points.</li>
+        <li>Plus le numéro est grand, plus il y en a : un seul 1, douze 12.</li>
+      </ul>
+    </section>
+    <section class="classic">
+      <h3>Cartes spéciales</h3>
+      <ul>
+        <li><b>Stop</b> : le joueur visé s’arrête et garde ses points.</li>
+        <li><b>Trois à la suite</b> : le joueur visé prend 3 cartes d’affilée, sauf s’il saute avant.</li>
+        <li><b>Seconde chance</b> : elle annule un doublon, puis on défausse les deux. Une seule par joueur.</li>
+      </ul>
+    </section>
+    <section class="classic">
+      <h3>Compter</h3>
+      <ul>
+        <li>Additionne les numéros.</li>
+        <li><b>×2</b> double les numéros, rien d’autre.</li>
+        <li>Ajoute les bonus <b>+2 à +10</b>, puis les 15 points du Flip 7.</li>
+      </ul>
+    </section>
+    <section class="vengeance">
+      <h3>Cartes spéciales</h3>
+      <ul>
+        <li><b>Encore une</b> : le joueur visé prend une carte, puis s’arrête.</li>
+        <li><b>Flip Four</b> : le joueur visé prend 4 cartes d’affilée, sauf s’il saute avant.</li>
+        <li><b>Vol, Échange, Défausse</b> : prends, échange ou fais jeter une carte déjà posée.</li>
+        <li><b>Malus</b> : donne-le à un joueur qui n’a pas sauté, même s’il s’est arrêté.</li>
+        <li><b>7 malchanceux</b> : tu perds tes autres numéros et tes malus, il ne reste que le 7.</li>
+        <li><b>13 porte-bonheur</b> : il permet d’avoir deux 13, pas trois.</li>
+        <li><b>Zéro</b> : ta manche vaut 0, sauf si tu fais un Flip 7.</li>
+      </ul>
+    </section>
+    <section class="vengeance">
+      <h3>Compter</h3>
+      <ul>
+        <li>Additionne les numéros.</li>
+        <li><b>÷2</b> coupe ce total en deux, arrondi en dessous.</li>
+        <li>Retire les malus <b>−2 à −10</b>, sans passer sous 0.</li>
+        <li>Ajoute les 15 points du Flip 7.</li>
+      </ul>
+    </section>
+    <section>
+      <h3>Gagner</h3>
+      <ul><li>La partie finit à la manche où quelqu’un atteint 200 points, ou la durée choisie ici. Le plus haut score gagne.</li><li>Égalité en tête : une manche de plus.</li></ul>
+    </section>
+  </div>
 </dialog>
 
 <script>
@@ -418,6 +519,7 @@ function addName(name = '', old = '') {
 }
 
 function showSetup() {
+  if (!S.rounds.length || isOver()) lock?.release();
   form.game.value = S.game;
   form.goal.value = S.goal;
   $('neg').checked = S.neg;
@@ -448,10 +550,10 @@ form.onsubmit = e => {
   e.preventDefault();
   const players = [...names.querySelectorAll('input')].map(input => input.value.trim()).filter(Boolean);
   if (!players.length) return names.querySelector('input').focus();
-  S = { game: form.game.value, goal: +form.goal.value, players, rounds: [], neg: $('neg').checked };
+  S = { game: form.game.value, goal: +form.goal.value, players, rounds: [], neg: $('neg').checked, awake: S.awake, flat: S.flat };
   settle();
   save();
-  showBoard();
+  shuffle(showBoard);
 };
 // Reprend la partie avec la liste modifiée. Un nouveau joueur a 0 aux manches déjà finies.
 $('resume').onclick = () => {
@@ -468,7 +570,7 @@ $('resume').onclick = () => {
   S.players = list.map(player => player.name);
   settle();
   save();
-  showBoard();
+  shuffle(showBoard);
 };
 
 /* ---------- Tableau des scores ---------- */
@@ -489,8 +591,8 @@ function showBoard() {
   $('next').textContent = over ? 'Voir le podium' : `Compter la manche ${n}`;
   $('menu').hidden = over;
   $('again').hidden = !over;
-  $('lanes').innerHTML = ranking(t).map(p => `
-    <li id="lane${p}" class="${best && t[p] === best ? (over ? 'won' : 'lead') : ''}" style="--c:${tint(p)};--p:${t[p] / goal * 100}%">
+  $('lanes').innerHTML = ranking(t).map((p, i) => `
+    <li id="lane${p}" class="${best && t[p] === best ? (over ? 'won' : 'lead') : ''}" style="--i:${i};--c:${tint(p)};--p:${t[p] / goal * 100}%">
       <h2>${esc(players[p])}</h2><strong>${minus(t[p])}</strong>
       <div>${rounds.map((round, r) => {
         const points = round[p] && minus(net(round, p));
@@ -501,11 +603,13 @@ function showBoard() {
     </li>`).join('');
   form.hidden = true;
   $('board').hidden = false;
+  tick();
+  keepAwake();
 }
 
 $('menu').onclick = showSetup;
 $('again').onclick = showSetup;
-$('next').onclick = () => isOver() ? showPodium() : openEntry(S.rounds.length - 1, S.rounds.at(-1).indexOf(null));
+$('next').onclick = () => isOver() ? shuffle(showPodium) : openEntry(S.rounds.length - 1, S.rounds.at(-1).indexOf(null));
 $('lanes').onclick = e => {
   const b = e.target.closest('button');
   if (b) openEntry(+b.dataset.r, +b.dataset.p);
@@ -562,6 +666,129 @@ function party() {
   }
 }
 
+// Un rideau de cartes balaie l'écran ; il le couvre en entier quand then change ce qu'il y a dessous.
+function shuffle(then) {
+  if (calm.matches) return then();
+  if ($('sweep')) return;
+  const sweep = document.createElement('div');
+  sweep.id = 'sweep';
+  sweep.innerHTML = `<div>${'<i></i>'.repeat(7)}</div>`;
+  document.body.append(sweep);
+  [...sweep.firstChild.children].forEach((card, i) => {
+    card.dataset.card = i + 1;
+    card.animate([{ transform: 'rotate(-39deg)' }, { transform: `rotate(${i * 13 - 39}deg)` }], { duration: 380, delay: 140, easing: 'ease-out', fill: 'both' });
+  });
+  const edge = side => `translateX(calc(${side} * (100% + 20vh))) skewX(-12deg)`;
+  sweep.firstChild.animate([
+    { transform: edge(1), easing: 'ease-out' },
+    { transform: 'skewX(-12deg)', offset: .38 },
+    { transform: 'skewX(-12deg)', offset: .64, easing: 'ease-in' },
+    { transform: edge(-1) },
+  ], 850).onfinish = () => sweep.remove();
+  setTimeout(() => {
+    then();
+    document.querySelector('dialog[open]')?.append(sweep); // sinon le podium passe devant
+  }, 400);
+}
+
+/* ---------- Chrono ---------- */
+// shortcut: une absence de plus de 30 min ne compte pas (partie reprise le lendemain), ajouter un bouton pause si des manches durent plus.
+const BREAK = 30 * 60e3;
+const span = ms => {
+  const min = Math.floor(ms / 6e4);
+  return !min ? 'moins d’1 min' : min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${`${min % 60}`.padStart(2, '0')}`;
+};
+console.assert(span(59e3) === 'moins d’1 min' && span(42 * 6e4) === '42 min' && span(65 * 6e4) === '1 h 05', 'durée mal écrite');
+
+function tick() {
+  const n = S.rounds.length, now = Date.now();
+  if (!n) return;
+  const c = S.clock ??= { at: now, total: 0, round: 0, n };
+  if (c.n !== n) { c.n = n; c.round = 0; }
+  const gap = now - c.at;
+  if (!isOver() && gap > 0 && gap < BREAK) { c.total += gap; c.round += gap; }
+  c.at = now;
+  const s = Math.floor(c.round / 1000);
+  $('clock').textContent = isOver() ? `Partie : ${span(c.total)}` : `Manche : ${Math.floor(s / 60)}:${`${s % 60}`.padStart(2, '0')}`;
+}
+setInterval(tick, 1000);
+
+/* ---------- Écran allumé ---------- */
+let lock;
+const held = () => !!lock && !lock.released;
+const drawLock = () => $('lock').setAttribute('aria-pressed', held());
+// Le téléphone rend le verrou dès que la page passe en fond : on le reprend au retour et à chaque passage au tableau.
+async function keepAwake() {
+  if (!S.awake || held() || document.hidden || $('board').hidden) return;
+  try {
+    const got = await navigator.wakeLock.request('screen');
+    if (held() || !S.awake) return got.release();
+    lock = got;
+    lock.onrelease = drawLock;
+  } catch {}
+  drawLock();
+}
+$('lock').hidden = !navigator.wakeLock;
+$('lock').onclick = async () => {
+  S.awake = !held();
+  save();
+  if (!S.awake) return lock.release();
+  await keepAwake();
+  if (!held()) alert('Ton appareil refuse de garder l’écran allumé. C’est souvent le mode économie d’énergie.');
+};
+document.addEventListener('visibilitychange', keepAwake);
+
+/* ---------- Relief : gyroscope ou souris ---------- */
+const lean = (...to) => to.forEach((v, i) => {
+  const name = i ? '--y' : '--x', value = `${Math.round(Math.max(-1, Math.min(1, v)) * 25) / 25}`, { style } = document.documentElement;
+  if (style.getPropertyValue(name) !== value) style.setProperty(name, value); // téléphone immobile : rien à redessiner
+});
+const Motion = window.DeviceOrientationEvent, ask = Motion?.requestPermission?.bind(Motion); // ask : obligatoire sur iPhone
+let granted = false, rest;
+const drawTilt = () => $('tilt').setAttribute('aria-pressed', granted && !S.flat);
+function onTilt({ beta, gamma }) {
+  if (gamma === null || calm.matches) return; // null : ordinateur sans gyroscope
+  if (!granted) { granted = true; $('tilt').hidden = false; drawTilt(); }
+  if (S.flat) return;
+  const [x, y] = { 0: [gamma, beta], 90: [beta, -gamma], 180: [-gamma, -beta], 270: [-beta, gamma] }[((screen.orientation?.angle ?? window.orientation ?? 0) + 360) % 360];
+  // Position de repos = celle où la main se stabilise, sinon un téléphone tenu droit resterait penché à fond.
+  rest ??= [x, y];
+  rest = [rest[0] + (x - rest[0]) * .01, rest[1] + (y - rest[1]) * .01];
+  lean((x - rest[0]) / 20, (y - rest[1]) / 20);
+}
+addEventListener('deviceorientation', onTilt);
+// Un iPhone n'envoie rien avant l'autorisation : le bouton est là pour la demander.
+if (ask && matchMedia('(hover: none)').matches) $('tilt').hidden = calm.matches;
+$('tilt').onclick = async () => {
+  if (!granted) {
+    granted = await ask().catch(() => 'denied') === 'granted';
+    if (!granted) return alert('Mouvement refusé. Ferme puis rouvre le site pour que l’iPhone te le redemande.');
+    S.flat = false;
+  } else S.flat = !S.flat;
+  save();
+  lean(0, 0);
+  drawTilt();
+};
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse' && !calm.matches) lean(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1);
+});
+
+/* ---------- Veille animée du tableau ---------- */
+let sleep;
+function wake() {
+  document.documentElement.classList.remove('idle');
+  clearTimeout(sleep);
+  sleep = setTimeout(() => {
+    if (!$('board').hidden && !document.querySelector('dialog[open]')) document.documentElement.classList.add('idle');
+  }, 30e3);
+}
+for (const type of ['pointerdown', 'pointermove', 'keydown', 'scroll']) addEventListener(type, wake, { passive: true });
+wake();
+
+/* ---------- Aide-mémoire ---------- */
+for (const b of document.querySelectorAll('.help')) b.onclick = () => $('rules').showModal();
+$('close').onclick = () => $('rules').close();
+
 /* ---------- Podium ---------- */
 const CROWN = '<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M7 40 3 13l15 11L30 5l12 19 15-11-4 27z"/></svg>';
 
@@ -573,6 +800,7 @@ function showPodium() {
     return team.length ? `<li class="r${rank}"><b>${rank}</b>${rank === 1 ? CROWN : ''}${team.map(p =>
       `<h3 style="--c:${tint(p)}">${esc(S.players[p])}</h3>`).join('')}<strong>${minus(t[team[0]])}</strong></li>` : '';
   }).join('');
+  $('lasted').textContent = `Jouée en ${span(S.clock.total)}`;
   $('podium').showModal();
   $('podium-title').focus(); // sinon la page descend jusqu'au curseur de la courbe
   $('steps').firstElementChild.onanimationend = party;
@@ -638,14 +866,23 @@ function openEntry(r, p) {
   hand = S.rounds[r][p] ?? [];
   $('who').innerHTML = `<span style="--c:${tint(p)}">${esc(S.players[p])}</span> <small>manche ${r + 1}</small>`;
   for (const kind of ['nums', 'mods']) $(kind).innerHTML = GAMES[S.game][kind].map(card =>
-    `<button data-card="${card}">${card.replace(' bis', '<small>bis</small>')}</button>`).join('');
+    `<button data-card="${card}">${card.replace(' bis', '<small>bis</small>')}<b aria-hidden="true">✓</b></button>`).join('');
   $('bonus').innerHTML = `<option value="">+15 pour ${esc(S.players[p])}</option>` + S.players.map((name, i) =>
     i === p ? '' : `<option value="cible ${i}">−15 à ${esc(name)}</option>`).join('');
   drawHand();
   if (!$('entry').open) $('entry').showModal();
 }
 
+// Avec 4 cartes ou plus, « Sauté » demande un deuxième appui dans les 3 secondes.
+let sure;
+function unsure() {
+  clearTimeout(sure);
+  sure = 0;
+  $('bust').textContent = 'Sauté, 0 point';
+}
+
 function drawHand() {
+  unsure();
   const { points, how } = score(hand, S.game, S.neg);
   const nums = hand.filter(isNum), flip7 = nums.length === 7;
   $('points').textContent = minus(points);
@@ -667,6 +904,7 @@ function drawHand() {
 
 // Première saisie : enchaîne sur le joueur suivant. Correction : revient au tableau.
 function record(cards) {
+  tick(); // la dernière manche compte dans la durée, même si elle finit la partie
   const [r, p] = at, round = S.rounds[r], first = !round[p], wasOver = isOver();
   const from = first ? runs().map(run => run[r - 1] ?? 0) : totals();
   round[p] = cards;
@@ -694,7 +932,11 @@ $('bonus').onchange = e => {
   drawHand();
 };
 $('back').onclick = () => $('entry').close();
-$('bust').onclick = () => record([]);
+$('bust').onclick = () => {
+  if (sure || hand.length < 4) return record([]);
+  $('bust').textContent = 'Sauté, sûr ?';
+  sure = setTimeout(unsure, 3000);
+};
 $('ok').onclick = () => record(hand);
 
 /* ---------- Démarrage ---------- */
