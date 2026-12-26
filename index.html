@@ -47,17 +47,19 @@ button:disabled { opacity: .4; }
 .stage { margin-inline: -16px; padding-bottom: 14px; overflow: hidden; text-align: center; }
 .band { margin-inline: -8px; padding: 14px 24px; border-block: 3px solid var(--ink); background: linear-gradient(var(--band) 4px, var(--table) 0 6.5px, var(--band) 0 calc(100% - 6.5px), var(--table) 0 calc(100% - 4px), var(--band) 0); transform: rotate(-3deg); }
 .fan { position: relative; height: 88px; margin-bottom: -10px; overflow: hidden; pointer-events: none; }
-.fan i { position: absolute; top: 6px; left: calc(50% - 25px); width: 50px; height: 80px; padding: 5px 0 0 5px; border: 2.5px solid var(--ink); border-radius: 8px; transform: rotate(calc(var(--i) * 9deg)); transform-origin: 50% 230%; font-size: 23px; font-style: normal; text-align: left; }
+.fan i { position: absolute; top: 4px; left: calc(50% - 24px); display: grid; place-content: center; width: 48px; height: 60px; border: 2px solid var(--ink); border-radius: 7px; transform: rotate(calc(var(--i) * 9deg)); transform-origin: 50% 240px; font-size: 27px; font-style: normal; }
 .fan i:empty { border-color: rgb(0 0 0 / .25); background: var(--ray); }
 
-/* Cartes : la couleur de chaque numéro, et l'arc-en-ciel pour le 0 et le 13 bis */
-[data-card] { --c: #f7a531; background: var(--c); color: var(--cream); text-shadow: var(--outline); }
-[data-card="1"] { --c: #b89d7c; } [data-card="2"] { --c: #bfcb2c; } [data-card="3"] { --c: #e4485f; }
-[data-card="4"] { --c: #2fa79b; } [data-card="5"] { --c: #3fa94d; } [data-card="6"] { --c: #a04c9b; }
-[data-card="7"] { --c: #d67a70; } [data-card="8"] { --c: #97c760; } [data-card="9"] { --c: #ef8a2c; }
-[data-card="10"] { --c: #d22f33; } [data-card="11"] { --c: #6f98cf; } [data-card="12"] { --c: #8b7d6d; }
-[data-card="13"] { --c: #3b62c8; }
-[data-card="0"], [data-card="13 bis"] { background: linear-gradient(120deg, #2fa79b 17%, #6f98cf 0 34%, #a04c9b 0 50%, #e4485f 0 67%, #ef8a2c 0 84%, var(--gold) 0); }
+/* Cartes : --n = place de l’image sur sa planche. Sans --n (0, bonus et ×2 du Flip 7 normal), pas d’image : le texte dessous reste visible. */
+[data-card] { --c: #f7a531; position: relative; background: var(--c); color: var(--cream); text-shadow: var(--outline); }
+[data-card]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url(numeros.webp) calc(var(--n) / 14 * 100%) 0 / 1556% 100%; }
+#mods ::before { background: url(malus.webp) calc(var(--n) / 5 * 100%) 0 / 625% 100%; }
+[data-card="1"] { --n: 1; } [data-card="2"] { --n: 2; } [data-card="3"] { --n: 3; } [data-card="4"] { --n: 4; } [data-card="5"] { --n: 5; }
+[data-card="6"] { --n: 6; } [data-card="7"] { --n: 7; } [data-card="8"] { --n: 8; } [data-card="9"] { --n: 9; } [data-card="10"] { --n: 10; }
+[data-card="11"] { --n: 11; } [data-card="12"] { --n: 12; } [data-card="13"] { --n: 13; }
+[data-game=vengeance] [data-card="0"] { --n: 0; } [data-card="13 bis"] { --n: 14; }
+[data-card="−2"] { --n: 0; } [data-card="−4"] { --n: 1; } [data-card="−6"] { --n: 2; } [data-card="−8"] { --n: 3; } [data-card="−10"] { --n: 4; } [data-card="÷2"] { --n: 5; }
+[data-card="0"] { background: linear-gradient(120deg, #2fa79b 17%, #6f98cf 0 34%, #a04c9b 0 50%, #e4485f 0 67%, #ef8a2c 0 84%, var(--gold) 0); }
 
 /* Préparation */
 #setup, #board { display: flex; flex-direction: column; min-height: 100dvh; padding: env(safe-area-inset-top) 16px 0; }
@@ -131,15 +133,15 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 #how { min-height: 22px; padding-top: 6px; color: var(--on); font-size: 16px; line-height: 1.2; }
 #bonus { max-width: 100%; min-height: 44px; margin-top: 6px; }
 .band:has(#bonus:not([hidden])) { display: flex; }
-@media (max-height: 620px) { #result .band { display: flex; } }
+@media (max-height: 740px) { #result .band { display: flex; } }
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.cards button { display: grid; place-content: center; width: calc((100% - 32px) / 5); height: clamp(52px, 10.5dvh, 92px); min-height: 0; padding: 0; border-radius: 10px; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .45), 0 3px var(--ink); font: 36px/1 Lilita, "Arial Black", sans-serif; }
-#mods button { width: calc((100% - 40px) / 6); height: clamp(46px, 7dvh, 62px); font-size: 23px; }
+.cards button { display: grid; place-content: center; width: min((100% - 32px) / 5, max(44px, 10dvh)); aspect-ratio: 200 / 252; min-height: 0; padding: 0; border-width: 2px; border-radius: 12% / 9.5%; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .45), 0 3px var(--ink); font: 40px/1 Lilita, "Arial Black", sans-serif; }
+#mods button { width: min((100% - 40px) / 6, max(44px, 8dvh)); aspect-ratio: 1; border-radius: 12%; font-size: 23px; }
 .cards small { font-size: 16px; }
-[data-card="×2"], [data-card="÷2"] { background: var(--ink); color: var(--gold); }
-.cards [aria-pressed=true] { background: repeating-conic-gradient(from 5deg, var(--c) 0 10deg, var(--cream) 0 20deg); color: var(--ink); text-shadow: .1em 0 var(--cream), .07em .07em var(--cream), 0 .1em var(--cream), -.07em .07em var(--cream), -.1em 0 var(--cream), -.07em -.07em var(--cream), 0 -.1em var(--cream), .07em -.07em var(--cream); transform: translateY(-3px) rotate(-3deg); animation: flip .28s ease-out; }
-.cards [data-card="0"][aria-pressed=true], .cards [data-card="13 bis"][aria-pressed=true] { background: repeating-conic-gradient(from 5deg, #2fa79b 0 10deg, var(--cream) 0 20deg, #6f98cf 0 30deg, var(--cream) 0 40deg, #a04c9b 0 50deg, var(--cream) 0 60deg, #e4485f 0 70deg, var(--cream) 0 80deg, #ef8a2c 0 90deg, var(--cream) 0 100deg, #3fa94d 0 110deg, var(--cream) 0 120deg); }
+[data-card="×2"] { background: var(--ink); color: var(--gold); }
+.cards [aria-pressed=true] { box-shadow: 0 0 0 4px var(--gold), 0 0 0 6px var(--ink); transform: translateY(-3px) rotate(-3deg); animation: flip .28s ease-out; }
 .cards [aria-pressed=true]:nth-child(even) { transform: translateY(-3px) rotate(3deg); }
+.cards [aria-pressed=true]::after { content: "✓"; position: absolute; top: -11px; right: -11px; width: 24px; border: 2px solid var(--ink); border-radius: 50%; background: var(--gold); color: var(--ink); font: 700 15px/20px system-ui, sans-serif; text-align: center; text-shadow: none; }
 #bust { background: #ff7d78; }
 
 /* Podium : 2e à gauche, 1er au milieu, 3e à droite ; les marches montent de la 3e à la 1re */
@@ -226,7 +228,7 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
     <p>Les scores sont gardés, sauf ceux des joueurs retirés.</p>
   </div>
   <button class="go" id="start"></button>
-  <p id="legal">Compteur non officiel, sans lien avec l’éditeur.</p>
+  <p id="legal">Compteur non officiel, sans lien avec l’éditeur. Les dessins des cartes appartiennent à leurs auteurs.</p>
 </form>
 
 <main id="board" hidden>
