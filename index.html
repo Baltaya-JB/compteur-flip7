@@ -46,8 +46,8 @@ button:disabled { opacity: .4; }
 
 /* Bandeau en biais, avec l'éventail de 7 cartes qui dépasse derrière */
 .stage { margin-inline: calc(-1 * var(--side)); padding-bottom: 14px; overflow: hidden; text-align: center; }
-.band { margin-inline: -8px; padding: 14px calc(var(--side) + 8px); border-block: 3px solid var(--ink); background: linear-gradient(var(--band) 4px, var(--table) 0 6.5px, var(--band) 0 calc(100% - 6.5px), var(--table) 0 calc(100% - 4px), var(--band) 0); transform: perspective(700px) rotateX(calc(var(--y) * -14deg)) rotate(calc(var(--tilt) + var(--x) * 1.2deg)); }
-.fan { position: relative; height: 88px; margin-bottom: -10px; overflow: hidden; pointer-events: none; transform: perspective(500px) rotateX(calc(var(--y) * -14deg)) rotateY(calc(var(--x) * 14deg)); }
+.band { margin-inline: -8px; padding: 14px calc(var(--side) + 8px); border-block: 3px solid var(--ink); background: linear-gradient(var(--band) 4px, var(--table) 0 6.5px, var(--band) 0 calc(100% - 6.5px), var(--table) 0 calc(100% - 4px), var(--band) 0); transform: translateY(calc(var(--y) * 7px)) perspective(700px) rotateX(calc(var(--y) * -12deg)) rotate(calc(var(--tilt) + var(--x) * 1.2deg)); }
+.fan { position: relative; height: 88px; margin-bottom: -10px; overflow: hidden; pointer-events: none; transform: translateY(calc(var(--y) * 5px)) perspective(500px) rotateX(calc(var(--y) * -26deg)) rotateY(calc(var(--x) * 14deg)); }
 .fan i { position: absolute; top: 4px; left: calc(50% - 24px); display: grid; place-content: center; width: 48px; height: 60px; border: 2px solid var(--ink); border-radius: 7px; transform: rotate(calc(var(--i) * 9deg)); transform-origin: 50% 240px; font-size: 27px; font-style: normal; }
 .fan i:empty { border-color: rgb(0 0 0 / .25); background: var(--ray); }
 
@@ -59,7 +59,7 @@ button:disabled { opacity: .4; }
 #mods ::before { background-image: url(bonus.webp); background-position: calc(var(--n) / 5 * 100%) 0; background-size: 620% 100%; }
 [data-game=vengeance] #mods ::before { background-image: url(malus.webp?2); }
 /* Reflets irisés : *-foil.webp ne laisse passer que les chiffres et les bordures */
-[data-card]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 8%, #ff5fa2, #ffd84d, #4dffb8, #4db8ff, #b56bff, transparent 38% 52%, #ff5fa2, #ffd84d, #fff, #4db8ff, #b56bff, transparent 82%) calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%) / 260% 260%; mix-blend-mode: hard-light; opacity: .6; -webkit-mask-image: url(numeros-foil.webp?2); mask-image: url(numeros-foil.webp?2); -webkit-mask-position: calc(var(--n) / 15 * 100%) 0; mask-position: calc(var(--n) / 15 * 100%) 0; -webkit-mask-size: 1650% 100%; mask-size: 1650% 100%; }
+[data-card]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, transparent 8%, #ff5fa2, #ffd84d, #4dffb8, #4db8ff, #b56bff, transparent 38% 52%, #ff5fa2, #ffd84d, #fff, #4db8ff, #b56bff, transparent 82%) calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%) / 260% 260%; mix-blend-mode: hard-light; opacity: .6; -webkit-mask-image: url(numeros-foil.webp?2); mask-image: url(numeros-foil.webp?2); -webkit-mask-position: calc(var(--n) / 15 * 100%) 0; mask-position: calc(var(--n) / 15 * 100%) 0; -webkit-mask-size: 1650% 100%; mask-size: 1650% 100%; }
 #mods ::after { -webkit-mask-image: url(bonus-foil.webp); mask-image: url(bonus-foil.webp); -webkit-mask-position: calc(var(--n) / 5 * 100%) 0; mask-position: calc(var(--n) / 5 * 100%) 0; -webkit-mask-size: 620% 100%; mask-size: 620% 100%; }
 [data-game=vengeance] #mods ::after { -webkit-mask-image: url(malus-foil.webp); mask-image: url(malus-foil.webp); }
 [data-card="1"] { --n: 1; } [data-card="1"]::before { background-image: url(carte-1.webp); }
@@ -162,7 +162,7 @@ output { flex: none; display: block; font-size: clamp(56px, 12dvh, 110px); }
 #bonus { max-width: 100%; min-height: 44px; margin-top: 6px; }
 .band:has(#bonus:not([hidden])) { display: flex; }
 @media (max-height: 740px) { #result .band { display: flex; } }
-.cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 8px; transform: perspective(1600px) rotateX(calc(var(--y) * -8deg)) rotateY(calc(var(--x) * 6deg)); }
+.cards { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 8px; transform: perspective(calc(var(--w) * 24)) rotateX(calc(var(--y) * -18deg)) rotateY(calc(var(--x) * 6deg)); }
 /* 5 cartes par rangée, aussi grandes que l’écran le permet ; 500px = tout le reste de la saisie, 4.6 = hauteur des 4 rangées en largeurs de carte */
 #entry { --w: min((100vw - 2 * var(--side) - 32px) / 5, max(44px, 10dvh, (100dvh - 500px) / 4.6), 170px); }
 #nums { max-width: calc(5 * var(--w) + 33px); margin-inline: auto; }
@@ -767,7 +767,7 @@ function onTilt({ beta, gamma }) {
   // Position de repos = celle où la main se stabilise, sinon un téléphone tenu droit resterait penché à fond.
   rest ??= [x, y];
   rest = [rest[0] + (x - rest[0]) * .01, rest[1] + (y - rest[1]) * .01];
-  lean((x - rest[0]) / 20, (y - rest[1]) / 20);
+  lean((x - rest[0]) / 20, (y - rest[1]) / 15); // on penche moins d'avant en arrière que de côté
 }
 addEventListener('deviceorientation', onTilt);
 // Un iPhone n'envoie rien avant l'autorisation : le bouton est là pour la demander.
