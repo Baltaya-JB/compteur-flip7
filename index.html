@@ -52,20 +52,32 @@ button:disabled { opacity: .4; }
 .fan i:empty { border-color: rgb(0 0 0 / .25); background: var(--ray); }
 
 /* Cartes : une image par numéro, une planche pour les bonus et une pour les malus ; --n = place sur la planche (ou sur celle des reflets).
-   Moins de 250 000 pixels par image : au-delà, l’iPhone la redécode à chaque mouvement et le texte du bouton, dessous, réapparaît.
+   Jamais d’url() et de var() dans la même déclaration : Safari rechargerait l’image à chaque mouvement du téléphone, et le texte du bouton, dessous, apparaîtrait.
    ?2 : à augmenter ici et dans sw.js quand une planche change, sinon l’ancienne reste en cache et les cartes montrent un mauvais numéro. */
 [data-card] { --c: #f7a531; position: relative; background: var(--c); color: var(--cream); text-shadow: var(--outline); }
-[data-card]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--img) 0 0 / 100% 100%; }
-/* Reflets irisés : *-foil.webp ne laisse passer que les chiffres et les bordures */
-[data-card]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 8%, #ff5fa2, #ffd84d, #4dffb8, #4db8ff, #b56bff, transparent 38% 52%, #ff5fa2, #ffd84d, #fff, #4db8ff, #b56bff, transparent 82%) calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%) / 260% 260%; mix-blend-mode: hard-light; opacity: .6; -webkit-mask: url(numeros-foil.webp?2) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; mask: url(numeros-foil.webp?2) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; }
-#mods ::after { -webkit-mask: url(bonus-foil.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; mask: url(bonus-foil.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; }
-[data-game=vengeance] #mods ::after { -webkit-mask-image: url(malus-foil.webp); mask-image: url(malus-foil.webp); }
-#mods ::before { background: url(bonus.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; }
+[data-card]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background-size: 100% 100%; }
+#mods ::before { background-image: url(bonus.webp); background-position: calc(var(--n) / 5 * 100%) 0; background-size: 620% 100%; }
 [data-game=vengeance] #mods ::before { background-image: url(malus.webp?2); }
-[data-card="1"] { --n: 1; --img: url(carte-1.webp); } [data-card="2"] { --n: 2; --img: url(carte-2.webp); } [data-card="3"] { --n: 3; --img: url(carte-3.webp); } [data-card="4"] { --n: 4; --img: url(carte-4.webp); } [data-card="5"] { --n: 5; --img: url(carte-5.webp); }
-[data-card="6"] { --n: 6; --img: url(carte-6.webp); } [data-card="7"] { --n: 7; --img: url(carte-7.webp); } [data-card="8"] { --n: 8; --img: url(carte-8.webp); } [data-card="9"] { --n: 9; --img: url(carte-9.webp); } [data-card="10"] { --n: 10; --img: url(carte-10.webp); }
-[data-card="11"] { --n: 11; --img: url(carte-11.webp); } [data-card="12"] { --n: 12; --img: url(carte-12.webp); } [data-card="13"] { --n: 13; --img: url(carte-13.webp); }
-[data-card="13 bis"] { --n: 14; --img: url(carte-14.webp); } [data-card="0"] { --n: 15; --img: url(carte-15.webp); } [data-game=vengeance] [data-card="0"] { --n: 0; --img: url(carte-0.webp); }
+/* Reflets irisés : *-foil.webp ne laisse passer que les chiffres et les bordures */
+[data-card]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 8%, #ff5fa2, #ffd84d, #4dffb8, #4db8ff, #b56bff, transparent 38% 52%, #ff5fa2, #ffd84d, #fff, #4db8ff, #b56bff, transparent 82%) calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%) / 260% 260%; mix-blend-mode: hard-light; opacity: .6; -webkit-mask-image: url(numeros-foil.webp?2); mask-image: url(numeros-foil.webp?2); -webkit-mask-position: calc(var(--n) / 15 * 100%) 0; mask-position: calc(var(--n) / 15 * 100%) 0; -webkit-mask-size: 1650% 100%; mask-size: 1650% 100%; }
+#mods ::after { -webkit-mask-image: url(bonus-foil.webp); mask-image: url(bonus-foil.webp); -webkit-mask-position: calc(var(--n) / 5 * 100%) 0; mask-position: calc(var(--n) / 5 * 100%) 0; -webkit-mask-size: 620% 100%; mask-size: 620% 100%; }
+[data-game=vengeance] #mods ::after { -webkit-mask-image: url(malus-foil.webp); mask-image: url(malus-foil.webp); }
+[data-card="1"] { --n: 1; } [data-card="1"]::before { background-image: url(carte-1.webp); }
+[data-card="2"] { --n: 2; } [data-card="2"]::before { background-image: url(carte-2.webp); }
+[data-card="3"] { --n: 3; } [data-card="3"]::before { background-image: url(carte-3.webp); }
+[data-card="4"] { --n: 4; } [data-card="4"]::before { background-image: url(carte-4.webp); }
+[data-card="5"] { --n: 5; } [data-card="5"]::before { background-image: url(carte-5.webp); }
+[data-card="6"] { --n: 6; } [data-card="6"]::before { background-image: url(carte-6.webp); }
+[data-card="7"] { --n: 7; } [data-card="7"]::before { background-image: url(carte-7.webp); }
+[data-card="8"] { --n: 8; } [data-card="8"]::before { background-image: url(carte-8.webp); }
+[data-card="9"] { --n: 9; } [data-card="9"]::before { background-image: url(carte-9.webp); }
+[data-card="10"] { --n: 10; } [data-card="10"]::before { background-image: url(carte-10.webp); }
+[data-card="11"] { --n: 11; } [data-card="11"]::before { background-image: url(carte-11.webp); }
+[data-card="12"] { --n: 12; } [data-card="12"]::before { background-image: url(carte-12.webp); }
+[data-card="13"] { --n: 13; } [data-card="13"]::before { background-image: url(carte-13.webp); }
+[data-card="13 bis"] { --n: 14; } [data-card="13 bis"]::before { background-image: url(carte-14.webp); }
+[data-card="0"] { --n: 15; } [data-card="0"]::before { background-image: url(carte-15.webp); }
+[data-game=vengeance] [data-card="0"] { --n: 0; } [data-game=vengeance] [data-card="0"]::before { background-image: url(carte-0.webp); }
 :is([data-card="+2"], [data-card="−2"]) { --n: 0; } :is([data-card="+4"], [data-card="−4"]) { --n: 1; } :is([data-card="+6"], [data-card="−6"]) { --n: 2; }
 :is([data-card="+8"], [data-card="−8"]) { --n: 3; } :is([data-card="+10"], [data-card="−10"]) { --n: 4; } :is([data-card="×2"], [data-card="÷2"]) { --n: 5; }
 
