@@ -50,10 +50,11 @@ button:disabled { opacity: .4; }
 .fan i { position: absolute; top: 4px; left: calc(50% - 24px); display: grid; place-content: center; width: 48px; height: 60px; border: 2px solid var(--ink); border-radius: 7px; transform: rotate(calc(var(--i) * 9deg)); transform-origin: 50% 240px; font-size: 27px; font-style: normal; }
 .fan i:empty { border-color: rgb(0 0 0 / .25); background: var(--ray); }
 
-/* Cartes : --n = place de l’image sur sa planche. Sans --n (bonus et ×2 du Flip 7 normal), pas d’image : le texte dessous reste visible. */
+/* Cartes : --n = place de l’image sur sa planche. Sans --n (bonus et ×2 du Flip 7 normal), pas d’image : le texte dessous reste visible.
+   ?2 : à augmenter ici et dans sw.js quand une planche change, sinon l’ancienne reste en cache et les cartes montrent un mauvais numéro. */
 [data-card] { --c: #f7a531; position: relative; background: var(--c); color: var(--cream); text-shadow: var(--outline); }
-[data-card]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url(numeros.webp) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; }
-#mods ::before { background: url(malus.webp) calc(var(--n) / 5 * 100%) 0 / 620% 100%; }
+[data-card]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: url(numeros.webp?2) calc(var(--n) / 15 * 100%) 0 / 1650% 100%; }
+#mods ::before { background: url(malus.webp?2) calc(var(--n) / 5 * 100%) 0 / 620% 100%; }
 [data-card="1"] { --n: 1; } [data-card="2"] { --n: 2; } [data-card="3"] { --n: 3; } [data-card="4"] { --n: 4; } [data-card="5"] { --n: 5; }
 [data-card="6"] { --n: 6; } [data-card="7"] { --n: 7; } [data-card="8"] { --n: 8; } [data-card="9"] { --n: 9; } [data-card="10"] { --n: 10; }
 [data-card="11"] { --n: 11; } [data-card="12"] { --n: 12; } [data-card="13"] { --n: 13; }

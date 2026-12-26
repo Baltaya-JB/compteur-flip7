@@ -3,7 +3,7 @@ const open = () => caches.open('flip7');
 
 // 'reload' : sinon l'installation d'une mise à jour peut reprendre l'ancienne page dans le cache du navigateur.
 addEventListener('install', e => e.waitUntil(open().then(cache =>
-  cache.addAll(['./', 'lilita.woff2', 'icon.png', 'numeros.webp', 'malus.webp'].map(url => new Request(url, { cache: 'reload' }))))));
+  cache.addAll(['./', 'lilita.woff2', 'icon.png', 'numeros.webp?2', 'malus.webp?2'].map(url => new Request(url, { cache: 'reload' }))))));
 
 addEventListener('fetch', e => e.respondWith((async () => {
   const cache = await open();
