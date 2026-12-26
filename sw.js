@@ -9,7 +9,8 @@ addEventListener('fetch', e => e.respondWith((async () => {
   const cache = await open();
   const key = e.request.mode === 'navigate' ? './' : e.request;
   const cached = await cache.match(key);
-  const fresh = fetch(e.request).then(async res => {
+  // 'no-cache' : GitHub laisse le navigateur garder une page 10 minutes, une mise à jour serait servie en retard.
+  const fresh = fetch(e.request.url, { cache: 'no-cache' }).then(async res => {
     if (res.ok) await cache.put(key, res.clone());
     return res;
   });

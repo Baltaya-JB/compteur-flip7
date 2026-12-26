@@ -1,0 +1,12 @@
+{
+  "name": "Compteur Flip 7",
+  "short_name": "Flip 7",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#261f5e",
+  "background_color": "#3ab7a9",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
